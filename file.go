@@ -9,7 +9,7 @@ import (
 type FileForm map[string]File
 
 func (f FileForm) AddFilePath(key, filename, filepath string) {
-	f.Add(key, FilePath{Filename: filename, Filepath: filepath})
+	f.Add(key, LocalFile{Filename: filename, Filepath: filepath})
 }
 
 func (f FileForm) AddFileReader(key, filename string, file io.Reader) {
@@ -33,12 +33,12 @@ type File interface {
 	Write(key string, writer *multipart.Writer) error
 }
 
-type FilePath struct {
+type LocalFile struct {
 	Filename string
 	Filepath string
 }
 
-func (f FilePath) Write(key string, writer *multipart.Writer) error {
+func (f LocalFile) Write(key string, writer *multipart.Writer) error {
 	file, err := os.Open(f.Filepath)
 	if err != nil {
 		return err
